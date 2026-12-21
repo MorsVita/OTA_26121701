@@ -1,9 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "url": "https://raw.githubusercontent.com/MorsVita/OTA_26121701/main",
-  "files": [
-    {
-      "name": "main.py"
-    }
-  ]
+  "files": ["main.py"]
 }
