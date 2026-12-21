@@ -5,9 +5,5 @@
     {
       "version": "1.0.1",
       "url": "https://raw.githubusercontent.com/USER/REPO/main",
-      "files": [
-        {
-          "name": "main.py",
-        }
-      ]
+      "files": ["main.py", "lib/sensor.py"]
     }
