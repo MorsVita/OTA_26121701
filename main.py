@@ -70,6 +70,7 @@ def fetch_latest():
         if r.status_code != 200:
             raise OSError("環境部 HTTP %d" % r.status_code)
         data = r.json()
+    finally:
         print("環境部 response %d" data)
         r.close()
 
