@@ -24,8 +24,10 @@ STATE_FILE = "aqi_last.json"      # 記錄每站最後上傳的資料時間
 
 MOENV_URL = (
     "https://data.moenv.gov.tw/api/v2/aqx_p_432"
-    "?format=json&limit=10&sort=ImportDate%20desc"
-    "&filters=siteid,EQ,88,31&api_key=" + MOENV_API_KEY
+    "?format=json&limit=2&sort=ImportDate%20desc"
+    "&filters=siteid,EQ,88,31"
+    "&fields=siteid,aqi,publishtime"
+    "&api_key=" + MOENV_API_KEY
 )
 THINGSPEAK_URL = "https://api.thingspeak.com/update"
 
@@ -68,7 +70,7 @@ def fetch_latest():
         if r.status_code != 200:
             raise OSError("環境部 HTTP %d" % r.status_code)
         data = r.json()
-    finally:
+        print("環境部 response %d" data)
         r.close()
 
     if isinstance(data, dict):    # 相容舊格式 {"records": [...]}
